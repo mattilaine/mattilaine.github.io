@@ -382,11 +382,51 @@
 
 			.main .container.glass-plate,
 			#footer .container.glass-plate {
+				/* main.css forces .container to 80% / 100% width with !important;
+				   with these side margins that pushed the plate off-centre or past
+				   the right edge of the screen. Let the margins set the width. */
+				width: auto !important;
+				max-width: none !important;
 				margin-left: 1.25em;
 				margin-right: 1.25em;
 				border-radius: 18px;
 				-webkit-backdrop-filter: blur(12px) saturate(135%);
 				backdrop-filter: blur(12px) saturate(135%);
+			}
+		}
+
+		/* The 4rem "@mattilaine" name is wider than a phone screen. */
+		@media (max-width: 480px) {
+			:root {
+				--cosmic-font-size: min(4rem, 13vw);
+			}
+		}
+
+		/* main.css hides the header's scroll-down arrow at 736px and below.
+		   Show it again, centred across the full width. */
+		@media (max-width: 736px) {
+			#header .container {
+				display: block;
+				left: 0;
+				margin-left: 0;
+				width: 100% !important;
+				max-width: none !important;
+			}
+		}
+
+		/* main.css turns off the changing full-screen backgrounds at 980px and
+		   below and shows each section's image inside the card instead.
+		   Use the same backgrounds as on desktop. */
+		@media screen and (max-width: 980px) {
+			.main-bg {
+				display: block;
+				/* iOS Safari does not support fixed backgrounds. The layer is
+				   already position: fixed, so this looks the same. */
+				background-attachment: scroll;
+			}
+
+			.main .image.primary {
+				display: none;
 			}
 		}
 
